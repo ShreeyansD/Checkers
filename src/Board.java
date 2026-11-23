@@ -53,4 +53,8 @@ public class Board {
         grid[fromRow][fromCol] = null;
     }
 
+    public void removePiece(int row, int col) {
+        grid[row][col] = null;
+    }
+
 }
