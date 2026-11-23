@@ -1,12 +1,29 @@
 public void main() {
     Board board = new Board();
-    String line = IO.readln("Enter move (ex. c3 d4): ");
-    int move[] = InputParser.parseMove(line);
-    if (move == null) {
-        IO.println("Invalid input, use the format c3 d4.");
-    } else {
-        IO.println("From row " + move[0] + ", col " + move[1] + " to row " + move[2] + ", col " + move[3]);
+    boolean isRedTurn = true;
+
+    while (true) {
+        board.print();
+        String line;
+        if (isRedTurn) {
+            line = IO.readln("Red's move: ");
+        } else {
+            line = IO.readln("Black's move: ");
+        }
+        int[] move = InputParser.parseMove(line);
+
+        if (move == null) {
+            IO.println("Invalid input, use the format c3 d4.");
+            continue;
+        } 
+        if (!MoveValidator.isValidSimpleMove(board, isRedTurn, move[0], move[1], 
+            move[2], move[3])) {
+            IO.println("Illegal move, try again.");
+            continue;
+        }
+
+        board.movePiece(move[0], move[1], move[2], move[3]);
+        isRedTurn = !isRedTurn;
     }
-    board.print();
 
 }

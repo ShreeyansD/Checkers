@@ -37,4 +37,20 @@ public class Board {
         }
     }
 
+    public Piece getPiece(int row, int col) {
+        return grid[row][col];
+    }
+
+    public boolean isOnBoard(int row, int col) {
+        if (((row >= 0 && row < 8) && (col >= 0 && col < 8))) {
+            return true;
+        }
+        return false;
+    }
+
+    public void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
+        grid[toRow][toCol] = grid[fromRow][fromCol];
+        grid[fromRow][fromCol] = null;
+    }
+
 }
