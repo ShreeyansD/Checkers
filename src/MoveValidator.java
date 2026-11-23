@@ -20,6 +20,12 @@ public class MoveValidator {
         }
 
         int rowChange = toRow - fromRow;
+        if (piece.isKing()) {
+            if (Math.abs(rowChange) == 1) {
+                return true;
+            }
+            return false;
+        }
         if (piece.isRed()) {
             return rowChange == -1;
         } else {
@@ -48,7 +54,11 @@ public class MoveValidator {
         }
 
         int rowChange = toRow - fromRow;
-        if (piece.isRed()) {
+        if (piece.isKing()) {
+            if (Math.abs(rowChange) != 2) {
+                return false;
+            }
+        } else if (piece.isRed()) {
             if (rowChange != -2) {
                 return false;
             };

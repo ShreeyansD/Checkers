@@ -35,6 +35,13 @@ public void main() {
             board.removePiece((move[0] + move[2]) / 2, (move[1] + move[3]) / 2);
         }
 
+        Piece moved = board.getPiece(move[2], move[3]);
+        if (moved.isRed() && move[2] == 0) {
+            moved.promote();
+        } else if (!moved.isRed() && move[2] == 7) {
+            moved.promote();
+        }
+
         isRedTurn = !isRedTurn;
     }
 
