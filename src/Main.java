@@ -1,8 +1,14 @@
+import java.util.ArrayList;
+
 public void main() {
     Board board = new Board();
     boolean isRedTurn = true;
 
+
     while (true) {
+        ArrayList<int[]> moves = MoveValidator.getAllLegalMoves(board, isRedTurn);
+        boolean mustJump = MoveValidator.hasJump(moves);
+
         board.print();
         String line;
         if (isRedTurn) {
@@ -13,6 +19,10 @@ public void main() {
         if (line == null) {
             break;
         }
+        if (line.equalsIgnoreCase("quit")) {
+            break;
+        }
+        
         int[] move = InputParser.parseMove(line);
 
         if (move == null) {
@@ -27,6 +37,10 @@ public void main() {
         
         if (!simple && !jump) {
             IO.println("Illegal move, try again.");
+            continue;
+        }
+        if (mustJump && !jump) {
+            IO.println("You must capture.");
             continue;
         }
 

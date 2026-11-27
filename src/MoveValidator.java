@@ -63,7 +63,7 @@ public class MoveValidator {
         } else if (piece.isRed()) {
             if (rowChange != -2) {
                 return false;
-            };
+            }
         } else {
             if (rowChange != 2) {
                 return false;
@@ -80,7 +80,7 @@ public class MoveValidator {
     }
 
     public static ArrayList<int[]> getAllLegalMoves(Board board, boolean isRedTurn) {
-        ArrayList<int[]> found = new ArrayList<>();
+        ArrayList<int[]> moves = new ArrayList<>();
         int[][] directions = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}};
 
         for (int row = 0; row < 8; row++) {
@@ -94,14 +94,23 @@ public class MoveValidator {
                 }
                 for (int[] d : directions) {
                     if (isValidSimpleMove(board, isRedTurn, row, col, row + d[0], col + d[1])) {
-                        found.add(new int[] {row, col, row + d[0], col + d[1]});
+                        moves.add(new int[] {row, col, row + d[0], col + d[1]});
                     }
                     if (isValidJump(board, isRedTurn, row, col, row + (2 * d[0]), col + (2 * d[1]))) {
-                        found.add(new int[] {row, col, row + (2 * d[0]), col + (2 * d[1])});
+                        moves.add(new int[] {row, col, row + (2 * d[0]), col + (2 * d[1])});
                     }
                 }
             }
         }
-        return found;
+        return moves;
+    }
+
+    public static boolean hasJump(ArrayList<int[]> moves) {
+        for (int[] m : moves) {
+            if (Math.abs(m[2] - m[0]) == 2) {
+                return true;
+            }
+        }
+        return false;
     }
 }
