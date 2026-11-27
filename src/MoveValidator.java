@@ -113,4 +113,14 @@ public class MoveValidator {
         }
         return false;
     }
+
+    public static boolean canJumpAgain(Board board, boolean isRedTurn, int row, int col) {
+        int[][] directions = {{-2, -2}, {-2, 2}, {2, -2}, {2, 2}};
+        for (int[] d : directions) {
+            if (isValidJump(board, isRedTurn, row, col, row + d[0], col + d[1])) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
