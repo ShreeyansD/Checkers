@@ -10,6 +10,16 @@ public void main() {
         boolean mustJump = MoveValidator.hasJump(moves);
 
         board.print();
+
+        if (moves.isEmpty()) {
+            if (isRedTurn) {
+                IO.println("Black wins!");
+            } else {
+                IO.println("Red wins!");
+            }
+            break;
+        }
+        
         String line;
         if (isRedTurn) {
             line = IO.readln("Red's move: ");
@@ -22,7 +32,7 @@ public void main() {
         if (line.equalsIgnoreCase("quit")) {
             break;
         }
-        
+
         int[] move = InputParser.parseMove(line);
 
         if (move == null) {
