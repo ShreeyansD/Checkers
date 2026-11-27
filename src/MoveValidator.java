@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class MoveValidator {
     public static boolean isValidSimpleMove(Board board, boolean isRedTurn, int fromRow, 
         int fromCol, int toRow, int toCol) {
@@ -75,5 +77,31 @@ public class MoveValidator {
             return true;
         }
         return false;
+    }
+
+    public static ArrayList<int[]> getAllLegalMoves(Board board, boolean isRedTurn) {
+        ArrayList<int[]> found = new ArrayList<>();
+        int[][] directions = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}};
+
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                Piece piece = board.getPiece(row, col);
+                if (piece  == null) {
+                    continue;
+                }
+                if (piece.isRed() != isRedTurn) {
+                    continue;
+                }
+                for (int[] d : directions) {
+                    if (isValidSimpleMove(board, isRedTurn, row, col, row + d[0], col + d[1])) {
+                        found.add(new int[] {row, col, row + d[0], col + d[1]});
+                    }
+                    if (isValidJump(board, isRedTurn, row, col, row + (2 * d[0]), col + (2 * d[1]))) {
+                        found.add(new int[] {row, col, row + (2 * d[0]), col + (2 * d[1])});
+                    }
+                }
+            }
+        }
+        return found;
     }
 }
