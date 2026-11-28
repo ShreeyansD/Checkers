@@ -2,6 +2,7 @@ public class Piece {
     private boolean isRed;
     private boolean isKing;
 
+    // A piece doesn't store its own position because the Board's grid already tracks that
     public Piece(boolean isRed) {
         this.isRed = isRed;
         this.isKing = false;
@@ -19,6 +20,7 @@ public class Piece {
         isKing = true;
     }
 
+    // Lowercase is a regular piece, uppercase is a king
     @Override
     public String toString() {
         if (isRed) {

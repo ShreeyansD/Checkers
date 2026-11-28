@@ -1,4 +1,5 @@
 public class Board {
+    // grid[row][col]; row 0 is the top of the board (rank 8), and null means empty
     private Piece[][] grid;
 
     public Board() {
@@ -9,6 +10,7 @@ public class Board {
     public void setup() {
         for (int row = 0; row < grid.length; row++) {
             for (int col = 0; col < grid[row].length; col++) {
+                // Pieces only sit on dark squares, where row + col is odd
                 if ((row + col) % 2 == 1) {
                     if (row < 3) {
                         grid[row][col] = new Piece(false);
@@ -20,6 +22,8 @@ public class Board {
         }
     }
 
+    // Every square prints as exactly two characters (symbol + space) so columns line up under header letters
+    // Ranks are printed as 8 - row because row 0 is the top
     public void print() {
         IO.println("   a b c d e f g h");
         for (int row = 0; row < grid.length; row++) {
@@ -48,6 +52,8 @@ public class Board {
         return false;
     }
 
+    // MoveValidator already checks validity, so this one doesn't when moving pieces
+    // Copying is done before origin is cleared, because clearing first would lose the piece
     public void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
         grid[toRow][toCol] = grid[fromRow][fromCol];
         grid[fromRow][fromCol] = null;
