@@ -40,6 +40,26 @@ public void main() {
         // Handled before parseMove because "moves c3" isn't a move and would be rejected
         // Uses continue so looking at legal moves doesn't change whose turn it is
         String command = line.trim();
+
+        if (command.equalsIgnoreCase("draw")) {
+            String opponent;
+            if (isRedTurn) {
+                opponent = "Black";
+            } else {
+                opponent = "Red";
+            }
+
+            String reply = IO.readln(opponent + ", accept the draw? (accept/decline): ");
+
+            // Anything other than "accept" counts as a decline so a typo can't end the game
+            // The null check comes first because readln returns null if input ends
+            if (reply != null && reply.equalsIgnoreCase("accept")) {
+                IO.println("Draw agreed. Game over.");
+                break;
+            }
+            IO.println("Draw declined.");
+            continue;
+        }
         if (command.startsWith("moves ")) {
             String result = "";
             String square = command.substring(6);
