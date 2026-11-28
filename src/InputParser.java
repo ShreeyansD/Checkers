@@ -13,7 +13,7 @@ public class InputParser {
         return new int[] {from[0], from[1], to[0], to[1]};
     }
 
-    private static int[] parseSquare(String square) {
+    public static int[] parseSquare(String square) {
 
         if (square.length() != 2) {
             return null;

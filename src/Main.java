@@ -33,6 +33,39 @@ public void main() {
             break;
         }
 
+        String command = line.trim();
+        if (command.startsWith("moves ")) {
+            String result = "";
+            String square = command.substring(6);
+            int[] from = InputParser.parseSquare(square);
+            if (from == null) {
+                IO.println("Invalid square, use a format like c3.");
+                continue;
+            }
+            for (int[] m : moves) {
+                boolean isJump = Math.abs(m[2] - m[0]) == 2;
+                if (mustJump && !isJump) {
+                    continue;
+                }
+                if (mustContinue != null && (m[0] != mustContinue[0] || m[1] != mustContinue[1])) {
+                    continue;
+                }
+                if (m[0] == from[0] && m[1] == from[1]) {
+                    if (result.isEmpty()) {
+                        result += "" + (char) ('a' + m[3]) + (8 - m[2]);
+                    } else {
+                        result += ", " + (char) ('a' + m[3]) + (8 - m[2]);
+                    }
+                }
+            }
+            if (result.isEmpty()) {
+                IO.println("No legal moves for that square.");
+            } else {
+                IO.println(result);
+            }
+            continue;
+        }
+
         int[] move = InputParser.parseMove(line);
 
         if (move == null) {
@@ -72,9 +105,9 @@ public void main() {
             moved.promote();
         }
         boolean justPromoted = !wasKing && moved.isKing();
-        if (jump && !justPromoted && 
-            MoveValidator.canJumpAgain(board, isRedTurn, move[2], move[3])) {
-                mustContinue = new int[] {move[2], move[3]};
+        if (jump && !justPromoted 
+                && MoveValidator.canJumpAgain(board, isRedTurn, move[2], move[3])) {
+            mustContinue = new int[] {move[2], move[3]};
         } else {
             mustContinue = null;
             isRedTurn = !isRedTurn;
