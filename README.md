@@ -88,4 +88,4 @@ Black's move:
 - [ ] Automatic draw detection 
 
 ## Demo
-(link to video)
+[(link to video)](https://drive.google.com/file/d/1DQ3UCNuFom47AuUWbXvhHtaR0Y7lLAok/view?usp=sharing)
